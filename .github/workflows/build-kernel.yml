@@ -105,6 +105,9 @@ jobs:
         # Susfs setup
         if [ ${{ env.ENABLE_SUSFS }} = true ]; then
           git clone https://github.com/JackA1ltman/NonGKI_Kernel_Build_2nd.git
+          cd NonGKI_Kernel_Build_2nd
+          git checkout ec069a4
+          cd $GITHUB_WORKSPACE/kernel_workspace/android-kernel
           patch -p1 < ./NonGKI_Kernel_Build_2nd/Patches/Patch/susfs_patch_to_${{ env.KERNEL_VERSION }}.patch
           bash ./NonGKI_Kernel_Build_2nd/Patches/susfs_inline_hook_patches.sh
           echo "CONFIG_KSU_SUSFS=y" >> arch/${{ env.ARCH }}/configs/${{ env.KERNEL_CONFIG }}
